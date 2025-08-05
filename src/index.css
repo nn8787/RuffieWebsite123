@@ -1,0 +1,622 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fff;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+
+
+
+@font-face {
+  font-family: 'DreamMMA';
+  src: url('/fonts/new/Dream MMA.ttf') format('truetype');
+  /* font-weight: bold; */
+  /* font-style: normal; */
+}
+
+@font-face {
+  font-family: 'Hagrid';
+  src: url('/fonts/new/Hagrid-Regular.otf') format('opentype');
+  /* font-weight: bold; */
+  /* font-style: normal; */
+}
+
+
+@font-face {
+  font-family: 'VT323';
+  src: url('/fonts/VT323-Regular.ttf') format('truetype');
+  /* font-weight: bold; */
+  /* font-style: normal; */
+}
+
+
+@font-face {
+  font-family: 'runaway';
+  src: url('/fonts/Runway.otf') format('opentype');
+  /* font-weight: bold; */
+  /* font-style: normal; */
+}
+@font-face {
+  font-family: 'brice';
+  src: url('/fonts/BriceRegularSemiExpanded.otf') format('opentype');
+  /* font-weight: bold;
+  font-style: normal; */
+}
+
+
+
+.custom-dream {
+  font-family: 'DreamMMA';
+}
+
+
+.custom-hagrid {
+  font-family: 'Hagrid';
+}
+
+.custom-VT323 {
+  font-family: 'VT323';
+}
+
+
+.custom-runway{
+  font-family:'runaway';
+}
+
+
+.custom-brice{
+  font-family:'brice';
+}
+
+
+
+@keyframes moveClouds {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.clouds {
+  width: 100%;
+  animation: moveClouds 20s linear infinite;
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+/* adoption cloud will just move in vertically for 30px */
+@keyframes moveAdoptionCloud {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.adoption-cloud {
+  animation: moveAdoptionCloud 4s infinite;
+}
+
+@keyframes moveStrip {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.strip {
+  display: inline-flex; /* Align items horizontally */
+  animation: moveStrip 22s linear infinite; /* Adjust duration */
+  width: max-content; /* Ensure content stretches correctly */
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes animateUp {
+  0% {
+    bottom: -120px;
+  }
+  80% {
+    bottom: 70px;
+  }
+  100% {
+    bottom: 50px;
+  }
+}
+
+.header-characters {
+  animation: animateUp 2s ease-in;
+  bottom: 50px;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.bouncing-clouds {
+  animation: bounce 2.5s infinite;
+}
+
+@media screen and (max-width: 768px) {
+  .vision-section {
+    background-position: top;
+    height: 1100px;
+  }
+  .vision-text-section {
+    top: 300px;
+    left: 16px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  @keyframes animateUpSM {
+    0% {
+      bottom: -150px;
+    }
+    80% {
+      bottom: 180px;
+    }
+    100% {
+      bottom: 150px;
+    }
+  }
+  .header-margin {
+    margin-top: 240px;
+  }
+  .fence {
+    height: 320px;
+    background-repeat: repeat-x;
+    background-position: top;
+  }
+  .header-characters {
+    max-width: 70vw;
+    bottom: 150px;
+    animation: animateUpSM 2s ease-in;
+  }
+  .vision-section {
+    background-position: top;
+    height: 900px;
+  }
+  .vision-text-section {
+    top: 200px;
+    left: 16px;
+  }
+}
+
+@media screen and (max-width: 475px) {
+  @keyframes animateUpSMM {
+    0% {
+      bottom: -150px;
+    }
+    80% {
+      bottom: 220px;
+    }
+    100% {
+      bottom: 180px;
+    }
+  }
+  .header-margin {
+    margin-top: 200px;
+  }
+  .fence {
+    height: 320px;
+    background-repeat: repeat-x;
+    background-position: top;
+  }
+  .header-characters {
+    max-width: 70vw;
+    bottom: 180px;
+    animation: animateUpSMM 2s ease-in;
+
+    width: 335px !important;
+    max-width: 100vw !important;
+  }
+  .vision-section {
+    background-position: top;
+    height: 770px;
+  }
+  .vision-text-section {
+    top: 140px;
+    left: 16px;
+    padding-top: 40px;
+    padding-left: 25px;
+    padding-right: 25px;
+    padding-bottom: 48px;
+  }
+  .vision-text-section p {
+    font-size: 20px;
+    line-height: 30px;
+  }
+  .vision-text-section img {
+    width: 30px !important;
+    height: 30px !important;
+    top: 20px !important;
+    left: 20px !important;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .vision-text-section {
+    max-width: 95vw;
+    top: 130px;
+    left: 10px;
+  }
+}
+
+.shape {
+  width: 300px; /* Adjust width as needed */
+  height: 200px; /* Adjust height as needed */
+  background-color: #e69a63; /* Adjust background color to match your shape */
+  border: 2px solid black; /* Add a black border */
+  border-radius: 20px; /* Rounded corners */
+  position: relative;
+}
+
+.shape::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 40%; /* Adjust to position the notch */
+  width: 20px; /* Adjust notch width */
+  height: 30px; /* Adjust notch height */
+  background-color: #e69a63; /* Match shape color */
+  border: 2px solid black; /* Add border for the notch */
+  border-left: none; /* Remove left border */
+  border-radius: 0 10px 10px 0; /* Adjust for rounded edges */
+}
+
+.sidebar {
+  position: fixed;
+  /* top: 0; */
+  right: -100%; /* Initially hide sidebar off-screen */
+  width: 100%;
+  height: 100%;
+  /* background-image: url("/public/images/header/sidebar-bg.webp"); */
+  background-color: #fff;
+  background-size: cover;
+  background-position: bottom;
+  background-repeat: no-repeat;
+  transition: right 0.4s ease-in-out, transform 0.4s ease-in-out;
+  transform: translateX(0); /* Prevent unnecessary movement */
+  z-index: 100; /* Ensure sidebar is on top of content but below the button */
+}
+
+.sidebar.open {
+  right: 0; /* Slide in from the right */
+}
+
+.sidebar.close {
+  right: -100%; /* Slide out to the right */
+}
+
+/* design scrollbar */
+.scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #838383 #0c0c0c;
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background: #0c0c0c;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background-color: #838383;
+  border-radius: 6px;
+  border: 3px solid #0c0c0c;
+}
+
+.button-click:active {
+  transform: translateY(2px);
+}
+
+/* Full-screen container for the loading screen */
+.loading-body {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(251, 147, 78, 0.253);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  max-width: 800px;
+}
+
+/* Progress bar wrapper */
+
+.progress-bar {
+  width: 80%;
+  height: 16px;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Actual progress */
+.progress {
+  height: 100%;
+  background-color: #ed3f0a;
+  transition: width 0.3s ease;
+}
+
+/* hide scrollbar */
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes move {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100px);
+  }
+}
+
+.animate-move {
+  animation: move 5s infinite alternate;
+  animation-timing-function: ease-in-out;
+}
+
+.heading-sm {
+  @apply pt-10 text-2xl md:text-3xl xl:text-5xl leading-[58px]  md:leading-[75px] lg:leading-[85px] xl:leading-[102px]  tracking-[1.22px] md:tracking-[1.69px] custom-dream text-[#FFB339] [text-shadow:5.91px_1.97px_0px_#ED3F0A];
+}
+.heading {
+  @apply pt-10 xl:text-[84px] lg:text-[74px] md:text-[55px] text-5xl leading-[58px]  md:leading-[75px] lg:leading-[85px] xl:leading-[102px]  tracking-[1.22px] md:tracking-[1.69px] custom-runway text-[#FFB339] [text-shadow:5.91px_1.97px_0px_#ED3F0A];
+}
+.heading-token {
+  @apply pt-10 xl:text-[84px] lg:text-[74px] md:text-[55px] text-4xl leading-[58px]  md:leading-[75px] lg:leading-[85px] xl:leading-[102px]  tracking-[1.22px] md:tracking-[1.69px] custom-runway text-[#FFB339] [text-shadow:5.91px_1.97px_0px_#ED3F0A];
+}
+.aiheading {
+  @apply pt-10 sm:text-[100px] text-5xl leading-[58px]  md:leading-[75px] lg:leading-[85px] xl:leading-[102px]  tracking-[1.22px] md:tracking-[1.69px] custom-VT323 text-[#FFB339] [text-shadow:5.91px_1.97px_0px_#ED3F0A];
+}
+
+
+.heading-pet {
+  @apply pt-10 xl:text-[84px] lg:text-[74px] md:text-[55px] text-4xl leading-[58px]  md:leading-[75px] lg:leading-[85px] xl:leading-[102px]  tracking-[1.22px] md:tracking-[1.69px] custom-runway text-[#FFB339] [text-shadow:5.91px_1.97px_0px_#ED3F0A];
+}
+
+.text-border {
+  -webkit-text-stroke: 1px;
+  -webkit-text-stroke-color: #ed3f0a;
+}
+
+.heading-xl {
+  @apply text-yellowish custom-dream text-center text-[48px] sm:text-[60px] md:text-[82px] lg:text-[100px] xl:text-[150px] leading-[130px] md:leading-[150px] tracking-[1.22px] md:tracking-[8px] xl:tracking-[16px] font-normal [text-shadow:7.02px_2.34px_0px_#ED3F0A];
+}
+
+.heading-xl-brice {
+  @apply text-yellowish custom-dream text-center text-[48px] sm:text-[60px] md:text-[82px] lg:text-[100px] xl:text-[150px] leading-[130px] md:leading-[150px] tracking-[1.22px] md:tracking-[8px] xl:tracking-[16px] font-normal [text-shadow:7.02px_2.34px_0px_#ED3F0A];
+}
+
+
+.text-border-black {
+  -webkit-text-stroke: 1px;
+  -webkit-text-stroke-color: #000;
+}
+
+/* //! Tokenomics */
+@keyframes animateCatUp {
+  0% {
+    bottom: 500px;
+  }
+  80% {
+    bottom: 710px;
+  }
+  100% {
+    bottom: 682px;
+  }
+}
+
+.tokenomics-cat {
+  animation: animateCatUp 2s linear;
+  bottom: 682px;
+}
+
+@media (max-width: 1280px) {
+  @keyframes animateCatUp {
+    0% {
+      bottom: 500px;
+    }
+    80% {
+      bottom: 720px;
+    }
+    100% {
+      bottom: 690px;
+    }
+  }
+
+  .tokenomics-cat {
+    animation: animateCatUp 2s linear;
+    bottom: 690px;
+  }
+}
+
+/* media query for tabs */
+@media (max-width: 1024px) {
+  @keyframes animateCatUp {
+    0% {
+      bottom: 600px;
+    }
+    80% {
+      bottom: 750px;
+    }
+    100% {
+      bottom: 710px;
+    }
+  }
+  .tokenomics-cat {
+    bottom: 710px;
+  }
+}
+@media (max-width: 768px) {
+  @keyframes animateCatUp {
+    0% {
+      bottom: 520px;
+    }
+    80% {
+      bottom: 640px;
+    }
+    100% {
+      bottom: 625px;
+    }
+  }
+  .tokenomics-cat {
+    bottom: 625px;
+  }
+}
+/* media query for mobile */
+@media (max-width: 440px) {
+  @keyframes animateCatUp {
+    0% {
+      bottom: 550px;
+    }
+    80% {
+      bottom: 620px;
+    }
+    100% {
+      bottom: 600px;
+    }
+  }
+  .tokenomics-cat {
+    bottom: 600px;
+  }
+}
+/* media query for x small mobile */
+@media (max-width: 395px) {
+  @keyframes animateCatUp {
+    0% {
+      bottom: 550px;
+    }
+    80% {
+      bottom: 600px;
+    }
+    100% {
+      bottom: 578px;
+    }
+  }
+  .tokenomics-cat {
+    bottom: 578px;
+  }
+}
+/* media query for x small mobile */
+@media (max-width: 375px) {
+  @keyframes animateCatUp {
+    0% {
+      bottom: 500px;
+    }
+    80% {
+      bottom: 570px;
+    }
+    100% {
+      bottom: 560px;
+    }
+  }
+  .tokenomics-cat {
+    bottom: 560px;
+  }
+}
+/* media query for x small mobile */
+@media (max-width: 365px) {
+  @keyframes animateCatUp {
+    0% {
+      bottom: 500px;
+    }
+    80% {
+      bottom: 570px;
+    }
+    100% {
+      bottom: 550px;
+    }
+  }
+  .tokenomics-cat {
+    bottom: 550px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 810px) {
+  .position-sticky {
+    @apply !sticky top-0 z-[1] bg-white transition-all duration-300;
+  }
+}
+
+/* index.css */
+.loading-screen {
+  background-color: #f8f9fa; /* Light gray background */
+  color: #333; /* Darker text */
+}
+
+.loader {
+  border: 4px solid #f3f3f3; /* Light gray */
+  border-top: 4px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.roadmap-intersection-transform {
+  transform: translate(0px, 0px);
+}
